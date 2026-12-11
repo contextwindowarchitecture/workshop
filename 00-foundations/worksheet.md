@@ -19,14 +19,15 @@ Name or handle: ______________________  Date: ____________
 | System | Its symptom is which failure mode? |
 | --- | --- |
 | Support agent | |
-| Code review bot | |
 | Clinical triage | |
 | Weekly brief | |
-| Voice ordering | |
-| Incident copilot | |
-| Language tutor | |
 
-The failure mode with no system: ______________________  The control that reproduces it: ______________________
+| Failure mode with no system | The control that reproduces it, or "hinted only" |
+| --- | --- |
+| | |
+| | |
+| | |
+| | |
 
 | Failure mode | What the simulator showed | Which decision prevented it (slot, tier, refusal reason, or "refused") |
 | --- | --- | --- |
@@ -54,7 +55,7 @@ The failure mode with no system: ______________________  The control that reprod
 | slot | | |
 | snapshot | | |
 | assembler | | |
-| profile | | |
+| placement profile | | |
 | trace | | |
 
 ## Checkpoint 5. My prompt in slots

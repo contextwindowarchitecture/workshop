@@ -24,7 +24,7 @@ a{color:#CB3000}a:hover{color:#992500}
 <h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Six words, in your own words</h2>
 <p style="margin: 0; font-size: 28px; color: #383530">Look them up. Close the glossary. Write each in one line. Reopen it and mark what you missed.</p>
 </div>
-<svg width="1680" height="630" viewBox="0 0 1680 630" role="img" aria-label="Six terms: item, slot, snapshot, assembler, profile, trace">
+<svg width="1680" height="630" viewBox="0 0 1680 630" role="img" aria-label="Six terms: item, slot, snapshot, assembler, placement profile, trace">
 <g font-family="Space Grotesk, sans-serif">
 <g transform="{{c0.transform}}">
 <rect width="540" height="300" fill="#FBFAF7" stroke="{{c0.stroke}}" stroke-width="{{c0.sw}}"></rect>
@@ -93,7 +93,7 @@ class Component extends DCLogic {
       { word: 'slot', a: ['One of eleven typed places,', 'grouped into four planes.', ''], miss: false },
       { word: 'snapshot', a: ['Everything one call depends on,', 'frozen before assembly,', 'clock and policy included.'], miss: true },
       { word: 'assembler', a: ['Turns a snapshot into a payload', 'and a trace. It never calls', 'a model.'], miss: true },
-      { word: 'profile', a: ['Placement made explicit:', 'versioned, per route, evaluated,', 'recorded in every trace.'], miss: false },
+      { word: 'placement profile', a: ['Placement made explicit:', 'versioned, per route, evaluated,', 'recorded in every trace.'], miss: false },
       { word: 'trace', a: ['What was sent, and what was', 'left out, each exclusion with', 'a reason.'], miss: true }
     ];
     const cards = words.map((w, i) => {

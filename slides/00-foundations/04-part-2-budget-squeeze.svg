@@ -63,10 +63,10 @@
 <div style="display: flex; flex-direction: column; gap: 26px; flex-grow: 1; font-size: 23px; line-height: 1.4">
 <div style="display: flex; gap: 18px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #CB3000">1</span><span><b>Budget squeeze.</b> 8k down to 1k. Note what goes, and the reason it refuses.</span></div>
 <div style="display: flex; gap: 18px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #CB3000">2</span><span><b>Remove a slot.</b> Each in turn; the instructions and the query last.</span></div>
-<div style="display: flex; gap: 18px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #CB3000">3</span><span><b>The unassembled blob.</b> On all seven systems: match each symptom to a failure mode.</span></div>
-<div style="display: flex; gap: 18px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #CB3000">4</span><span><b>Planes.</b> Read the four questions, then switch to Slots.</span></div>
+<div style="display: flex; gap: 18px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #CB3000">3</span><span><b>The unassembled blob.</b> On all three systems: match each symptom to a failure mode. Name the control for the four modes without one.</span></div>
+<div style="display: flex; gap: 18px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #CB3000">4</span><span><b>Planes.</b> Spec §2: the four questions, and the eleven slots under them.</span></div>
 <div style="height: 2px; background: #DAD9D5"></div>
-<div style="font-size: 22px; color: #383530"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #181611">Checkpoint 2</span> · match the seven systems, then for three failure modes, what the simulator showed and which decision prevented it. Use its words: a slot, a tier, a refusal reason, or "refused".</div>
+<div style="font-size: 22px; color: #383530"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #181611">Checkpoint 2</span> · match the three systems, then for three failure modes, what the simulator showed and which decision prevented it. Use its words: a slot, a tier, a refusal reason, or "refused".</div>
 </div>
 </div>
 </div>

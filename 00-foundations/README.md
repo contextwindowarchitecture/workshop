@@ -14,7 +14,7 @@ Conference cut (45 minutes): parts 1, 2 and 5 only. Talk only (30 minutes, no la
 
 ## Part 1. What goes wrong when a prompt is a string (15 minutes)
 
-Read the home page's three screens: the opening, [the problem](https://contextwindowarchitecture.io/#shapes) and [what CWA does](https://contextwindowarchitecture.io/#assembly). The problem screen shows three failures, each with a **Reproduce** link into the simulator you use in part 2. This workshop names seven:
+Read the home page's four slides: [what CWA is](https://contextwindowarchitecture.io/#top), [the same help-center bot before and after](https://contextwindowarchitecture.io/#code), [what the model received and what was left out](https://contextwindowarchitecture.io/#sent) and [the measured result](https://contextwindowarchitecture.io/#measured). The before version pastes the top five articles into the system message and keeps the last six turns. The after version freezes a snapshot and lets the assembler decide; its trace names three articles that stayed out and a question it refused to send. The last slide measures one failure over 100-turn conversations: facts the application keeps as protected state survive, and facts left in the history do not. The site does not name the failures a string invites. This workshop names seven:
 
 | Failure mode | What it looks like in production |
 | --- | --- |
@@ -36,16 +36,16 @@ Do these in order:
 
 1. **Budget squeeze.** The input budget starts at 8k. Step it down through 4k, 2k and 1k. At each step, note what is dropped, what is compressed to a shorter version, and what is never touched. At some point the simulator refuses instead of sending a payload: note the reason it gives.
 2. **Remove a slot.** Back at 8k, click each slot in turn to remove it and read "What breaks without it". Remove the instructions, then the query, and read what happens instead of an answer. **Restore all slots** when you are done.
-3. **The unassembled blob.** Press **Show the unassembled blob** and read "Symptom you'll actually see". Do the same on each of the seven system tabs, and match each system to one of part 1's failure modes. Choosing a tab starts the simulator playing again, and it moves on to the next system after a few seconds, so press **Pause** after each one. One failure mode has no system of its own; find the control in step 2 that reproduces it.
-4. **Planes and slots.** Open the home page's [schema](https://contextwindowarchitecture.io/#planes) and read the four questions the planes answer: who may direct the model, what is true right now, what the model may ground on, what has happened and what is asked. Switch to **Slots**; part 5 uses this view.
+3. **The unassembled blob.** Press **Show the unassembled blob** and read "Symptom you'll actually see" and the three notes under it. Do the same on the other two system tabs, [Clinical triage](https://contextwindowarchitecture.io/assembler.html#assemble/clinical-triage) and [Weekly brief](https://contextwindowarchitecture.io/assembler.html#assemble/weekly-brief), and match each of the three systems to one of part 1's failure modes. Choosing a tab starts the simulator playing again, and it moves on to the next system after a few seconds, so press **Pause** after each one. Four failure modes have no system of their own. For each, name the control from steps 1 to 3 that reproduces it, or write "hinted only": one is a removed slot, which the link [Support agent without its query](https://contextwindowarchitecture.io/assembler.html#assemble/support-agent/no-query) opens directly; one is named in the blob's notes; two the simulator only hints at, and W6 covers them.
+4. **Planes and slots.** Open the spec's [model section](https://contextwindowarchitecture.io/spec.html#s2) and read the four questions the planes answer: who may direct the model, what is true right now, what the model may ground on, what has happened and what is asked. Each plane lists its slots under it, eleven in all; part 5 uses this list, and the simulator's own **Slots** panel shows the same eleven with what each holds. Offline, the [four planes slide](../slides/00-foundations/05-part-2-four-planes.svg) carries the same questions.
 
-**Checkpoint 2.** Fill in the matching table. Then, for three of the failure modes, write what the simulator showed and which decision prevented it. Use the simulator's words: a slot name, a tier (protected, compressible, droppable), a refusal reason, or "refused".
+**Checkpoint 2.** Fill in the matching table, three systems and the four modes without one. Then, for three of the failure modes, write what the simulator showed and which decision prevented it. Use the simulator's words: a slot name, a tier (protected, compressible, droppable), a refusal reason, or "refused".
 
 Expected answers include: displacement under budget is prevented because the protected slots, `governance.instructions` and `interaction.query` among them, are never touched while droppable and compressible slots give way first; authority inversion is prevented because a retrieved chunk has `reference_only` authority and nothing in its wording can change that; missing trigger becomes a refusal, `required_slot_missing`, because the query is never omitted.
 
 ## Part 3. The evidence (15 minutes)
 
-Open [Placement](https://contextwindowarchitecture.io/evidence.html). Read the [position](https://contextwindowarchitecture.io/evidence.html#position) and [research](https://contextwindowarchitecture.io/evidence.html#research) sections and skim [caching](https://contextwindowarchitecture.io/evidence.html#caching). The page cites seven sources: three papers on where models attend and how accuracy falls with length, two provider prompting guides that disagree about where instructions go, and two provider prompt-cache pages.
+Open [Placement](https://contextwindowarchitecture.io/evidence.html). Read the [position](https://contextwindowarchitecture.io/evidence.html#position), [research](https://contextwindowarchitecture.io/evidence.html#research) and [provider guidance](https://contextwindowarchitecture.io/evidence.html#providers) sections and skim [caching](https://contextwindowarchitecture.io/evidence.html#caching). The page cites seven sources: three papers on where models attend and how accuracy falls with length, two provider prompting guides that disagree about where instructions go, and two provider prompt-cache pages. The profile format and evaluation sections that follow are W6's material.
 
 The point of the page is not a recommendation. It is that CWA takes no position on where items go; it requires only that placement be a profile that is versioned, per route, evaluated against that route's tasks, and recorded in every trace.
 
@@ -53,7 +53,7 @@ The point of the page is not a recommendation. It is that CWA takes no position 
 
 ## Part 4. Six words (10 minutes)
 
-Open the glossary from any page's header, or read [docs/glossary.md](../docs/glossary.md). Look up exactly these six: **item**, **slot**, **snapshot**, **assembler**, **profile**, **trace**.
+Open the glossary from any page's header, or read [docs/glossary.md](../docs/glossary.md). Look up exactly these six: **item**, **slot**, **snapshot**, **assembler**, **placement profile**, **trace**. Searching for "profile" finds two entries; placement profile is the one to read, and evaluated profile is its status after W6.
 
 **Checkpoint 4.** Close the glossary and write each definition in your own words, one line each. Then reopen it and mark any of the six where your version missed something the glossary has. The usual misses: a snapshot is frozen before assembly, after every read and model call it depends on, and includes the clock; an assembler never calls a model; a trace accounts for what was left out, not only what was sent.
 
@@ -61,7 +61,7 @@ Open the glossary from any page's header, or read [docs/glossary.md](../docs/glo
 
 You sort your prompt into slots by hand. No tool does it for you, because no tool can: a slot is a decision about who owns a piece of text and what authority it carries, and the wording alone never settles that (R-7).
 
-Keep the home page's [schema](https://contextwindowarchitecture.io/#planes) open on **Slots**, or the spec's [list of the eleven slots](https://contextwindowarchitecture.io/spec.html#s2). If you have no prompt of your own, use [sample-prompt.md](sample-prompt.md): it is the request the Fernway account assistant sends before W3 migrates it.
+Keep the spec's [list of the eleven slots](https://contextwindowarchitecture.io/spec.html#s2) open, or the simulator's **Slots** panel. If you have no prompt of your own, use [sample-prompt.md](sample-prompt.md): it is the request the Fernway account assistant sends before W3 migrates it.
 
 1. **Split.** Break the prompt into pieces, one job each. A paragraph that states an identity and a formatting rule is two pieces. A list of remembered facts or retrieved articles is one piece per entry. Headings and glue text ("Help-center articles:", "the articles below") are pieces too.
 2. **Sort.** Give each piece exactly one slot, and the authority that slot carries (the table in the template). A piece no slot fits has **no owner**; write it down rather than forcing it.
@@ -78,7 +78,7 @@ Go back through your own prompt and find every sentence of the form "never", "al
 ## After this workshop
 
 - Bring `items.cwa.yaml` and the worksheet to [W1](../01-cwa-tour/) and [W3](../03-integration/).
-- Read the Assembler page's [harness engineering](https://contextwindowarchitecture.io/assembler.html#harness) section, below the simulator, and pick the framework you use. It shows the one stage of your loop an assembler takes over, and the decisions you are already making there without names for the parts.
+- Read the Assembler page's [harness engineering](https://contextwindowarchitecture.io/assembler.html#harness) section, below the simulator. It shows the one stage of a loop an assembler takes over, as the example app's `answer()`: assemble, stop if it refused, hand the payload to the SDK as it is. Find that stage in the framework or loop you use; it is where you already build each model call's input. The three "Skip it if" cards say when an assembler is not worth adding; check your system against them.
 - Pick a track in the [catalog](../README.md#tracks).
 
 ## Covers

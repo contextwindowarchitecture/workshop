@@ -11,7 +11,7 @@
 <h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Six words, in your own words</h2>
 <p style="margin: 0; font-size: 28px; color: #383530">Look them up. Close the glossary. Write each in one line. Reopen it and mark what you missed.</p>
 </div>
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="630" viewBox="0 0 1680 630" role="img" aria-label="Six terms: item, slot, snapshot, assembler, profile, trace">
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="630" viewBox="0 0 1680 630" role="img" aria-label="Six terms: item, slot, snapshot, assembler, placement profile, trace">
 <g font-family="Space Grotesk, sans-serif">
 <g transform="translate(0,0)">
 <rect width="540" height="300" fill="#FBFAF7" stroke="#181611" stroke-width="1.5"></rect>
@@ -51,7 +51,7 @@
 </g>
 <g transform="translate(570,330)">
 <rect width="540" height="300" fill="#FBFAF7" stroke="#181611" stroke-width="1.5"></rect>
-<text x="32" y="72" font-family="IBM Plex Mono, monospace" font-size="40" font-weight="600" fill="#181611">profile</text>
+<text x="32" y="72" font-family="IBM Plex Mono, monospace" font-size="40" font-weight="600" fill="#181611">placement profile</text>
 <text x="32" y="140" font-size="21" fill="#383530">Placement made explicit:</text>
 <text x="32" y="172" font-size="21" fill="#383530">versioned, per route, evaluated,</text>
 <text x="32" y="204" font-size="21" fill="#383530">recorded in every trace.</text>
