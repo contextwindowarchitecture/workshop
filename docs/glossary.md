@@ -24,7 +24,7 @@ Related: `producer`, `assembler`, `snapshot`, `rule-zero`
 
 ## assembler
 
-The component that turns a frozen snapshot into a rendered payload and a trace: it admits or excludes each item, resolves the declared conflicts, fits what is left to the budget in tier order, and renders in the profile's order. It never calls a model and reads nothing but the snapshot.
+The component you call just before your model call. It reads one snapshot, decides which items are sent and which are left out, fits what is sent to the token budget, and returns the payload to send and a trace. It never calls a model and reads nothing but the snapshot.
 
 > A conformant assembler meets every MUST an assembler can meet by itself, provides every tokenizer and renderer that Tokenizers and renderers in conformance/README.md requires, and can emit its trace as JSON with the fields R-21 lists.
 
@@ -138,7 +138,7 @@ The plane that holds what the model may ground on: retrieved chunks and tool obs
 
 > An item in one of the two evidence slots is an evidence item, and the piece of a document a retriever pulls is a chunk.
 
-Where: [the schema](https://contextwindowarchitecture.io/index.html#planes)
+Where: [Spec §2](https://contextwindowarchitecture.io/spec.html#s2)
 
 Related: `plane`, `chunk`, `placement`, `injection-risk`
 
@@ -174,7 +174,7 @@ Related: `expires`, `item`, `supersession`
 
 The plane that says who may direct the model: instructions, admitted capabilities, steering examples and the output contract. It is versioned like code and never overridden by anything below it. Not the project's revision process, which the About page describes.
 
-Where: [the schema](https://contextwindowarchitecture.io/index.html#planes)
+Where: [Spec §2](https://contextwindowarchitecture.io/spec.html#s2)
 
 Related: `plane`, `authority`, `rule-zero`, `capability-policy`
 
@@ -202,7 +202,7 @@ The plane that holds what has happened and what is asked: compressed memory, the
 
 > The query is never omitted and always carries user authority.
 
-Where: [the schema](https://contextwindowarchitecture.io/index.html#planes)
+Where: [Spec §2](https://contextwindowarchitecture.io/spec.html#s2)
 
 Related: `plane`, `memory`, `authority`
 
@@ -280,7 +280,7 @@ One of the four groups a slot belongs to, each answering a different question: w
 
 > Every item belongs to exactly one slot; slots are grouped into four planes. The planes answer four different questions and are never merged.
 
-Where: [the schema](https://contextwindowarchitecture.io/index.html#planes)
+Where: [Spec §2](https://contextwindowarchitecture.io/spec.html#s2)
 
 Related: `slot`, `governance`, `state`, `evidence-plane`, `interaction`
 
@@ -380,7 +380,7 @@ Related: `plane`, `item`, `admission`, `tier`
 
 ## snapshot
 
-Everything one model call depends on, frozen before assembly: the producers' batches, the capability grant, the conflict groups, the scope, the assembly time, the route policy, the profile, the tokenizer, the renderer and the budget. The same snapshot renders the same bytes every time, so a stored one replays.
+Everything one assembly may read, frozen before it starts: what each producer proposed, the capability grant, the conflict groups, the scope, the assembly time, the route policy and profile, the tokenizer, the renderer and the budget. Nothing else is read, so the same snapshot gives the same bytes every time and a stored one replays.
 
 > makes every external read, retrieval and model call before it freezes the snapshot, and freezes a new one for any retry (R-12, R-23)
 
@@ -436,7 +436,7 @@ Related: `budget`, `renderer`
 
 ## trace
 
-The record every assembly emits: what was included, compressed and excluded and why, each declared conflict and how it was decided, the profile and budget used, and the payload's token count and hash. A refused assembly still has a trace.
+The record of one assembly: every candidate, sent or left out and why, each declared conflict and how it was decided, the profile and budget used, and the payload's token count and hash. A refused assembly still has one.
 
 > Every assembly emits a trace.
 
