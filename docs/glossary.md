@@ -172,7 +172,7 @@ Related: `expires`, `item`, `supersession`
 
 ## governance
 
-The plane that says who may direct the model: instructions, admitted capabilities, steering examples and the output contract. It is versioned like code and never overridden by anything below it. Not the project's revision process, which the About page describes.
+The plane that says who may direct the model: instructions, admitted capabilities, steering examples and the output contract. It is versioned like code and never overridden by anything below it.
 
 Where: [Spec §2](https://contextwindowarchitecture.io/spec.html#s2)
 
