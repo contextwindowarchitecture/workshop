@@ -12,7 +12,7 @@ A framework owns the loop: tool calls, retries, handoffs, streaming, checkpoints
 
 ## Part 1. The seam in five frameworks (30 minutes)
 
-The Assembler page's [framework picker](https://contextwindowarchitecture.io/assembler.html#harness) has five entries, with LangChain and LangGraph sharing one, and names a seam for each. The table below is this module's own and goes further in two places: LangChain's `create_agent` gets its own row, and for the Claude Agent SDK it names the two places the SDK takes text, where the picker points at the system prompt, CLAUDE.md and the tool results. Python here; the others are call-outs.
+The Assembler page's [harness section](https://contextwindowarchitecture.io/assembler.html#harness) shows the seam once, in an application with no framework: the example app's `answer()` assembles, stops if the assembler refused, and hands the payload to the SDK as it is. For frameworks it says only that the same steps go where the framework builds each model call's input. The table below names that place in five frameworks and in your own loop, with the verdict on whether CWA belongs there. Python here; the others are call-outs.
 
 | Framework | Where the seam is | Verdict |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The Assembler page's [framework picker](https://contextwindowarchitecture.io/ass
 | Vercel AI SDK (TypeScript) | `streamText({ system, messages, tools })`, with `system` and `messages` from the assembler | Yes. The SDK is unopinionated about content on purpose; CWA is the opinion, in one module beside the route. Call-out only in this Python module. |
 | Your own loop | `build_messages(user, query, docs, history)`: rename it `assemble_context` | Yes, and the cheapest adoption: you already have an assembler without a spec. W3a's `provider.py` is this seam. |
 
-When to skip it, in this module's judgement rather than the website's: a single prompt with one owner, no retrieval, no memory and no tools, where the whole context fits on a screen and never changes between calls; a throwaway prototype measured only by whether it works once; and the case where the framework's own context management is the thing under evaluation. In each, there is nothing for a trace to explain. The moment two sources can disagree, or a budget can be exceeded, or someone asks "what did the model see", the seam is worth filling.
+When to skip it: the site's three "Skip it if" cards name one fixed prompt with no retrieval and no history, a context that never uses more than a fifth of the window, and a prototype deleted on Friday. This module's list: a single prompt with one owner, no retrieval, no memory and no tools, where the whole context fits on a screen and never changes between calls; a throwaway prototype measured only by whether it works once; and the case where the framework's own context management is the thing under evaluation. In each, there is nothing for a trace to explain. The moment two sources can disagree, or a budget can be exceeded, or someone asks "what did the model see", the seam is worth filling.
 
 **Checkpoint 1.** For the framework you use, the seam in its API and the two things that must be left empty.
 
