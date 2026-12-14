@@ -73,7 +73,7 @@ Then the other faults: `--fault error` makes the status call fail, and the failu
 
 **Checkpoint 4.** The worksheet's Lab C table: for each of the two injected calls, which check denied it, and what the model saw next turn.
 
-## Lab D. Record and replay (20 minutes)
+## Lab D. Record and replay (30 minutes)
 
 With an OpenAI-compatible endpoint configured, run live and record, then replay the record with no model:
 
