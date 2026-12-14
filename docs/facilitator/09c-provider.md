@@ -1,6 +1,6 @@
 # W9 module C run sheet
 
-Module: [09-adapters/c-provider/README.md](../../09-adapters/c-provider/README.md). Half a day self-paced; three hours instructor-led; 60 minutes as a conference cut. Model-free; sending is optional.
+Module: [09-adapters/c-provider/README.md](../../09-adapters/c-provider/README.md). Half a day self-paced; two and a half hours instructor-led; 60 minutes as a conference cut. Model-free; sending is optional.
 
 ## Timing, instructor-led
 

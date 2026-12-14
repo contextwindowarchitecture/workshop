@@ -1,6 +1,6 @@
 # W9 module D run sheet
 
-Module: [09-adapters/d-host-seam/README.md](../../09-adapters/d-host-seam/README.md). Half a day self-paced; three and a half hours instructor-led; 60 minutes as a conference cut (part 1 and Lab 2). Model-free, no siblings needed. The Go original is the fullsend tree of `integrations` at commit bc0d9ca, on GitHub.
+Module: [09-adapters/d-host-seam/README.md](../../09-adapters/d-host-seam/README.md). Half a day self-paced; four hours instructor-led; 60 minutes as a conference cut (part 1 and Lab 2). Model-free, no siblings needed. The Go original is the fullsend tree of `integrations` at commit bc0d9ca, on GitHub.
 
 ## Timing, instructor-led
 

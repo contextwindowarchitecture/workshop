@@ -1,6 +1,6 @@
 # W9 module B run sheet
 
-Module: [09-adapters/b-assembler-protocol/README.md](../../09-adapters/b-assembler-protocol/README.md). Half a day self-paced; three hours instructor-led; 75 minutes as a conference cut (part 1 and the lab). Model-free. The four-way agreement at the end needs the `assembler-demo` sibling built (`pnpm install && pnpm run setup`), which needs Go and Rust; skip it without.
+Module: [09-adapters/b-assembler-protocol/README.md](../../09-adapters/b-assembler-protocol/README.md). Half a day self-paced; two and a half hours instructor-led; 75 minutes as a conference cut (part 1 and the lab). Model-free. The four-way agreement at the end needs the `assembler-demo` sibling built (`pnpm install && pnpm run setup`), which needs Go and Rust; skip it without.
 
 ## Timing, instructor-led
 
