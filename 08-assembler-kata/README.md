@@ -36,7 +36,7 @@ python3 kata.py status
 Each failing case names its rules and describes what it checks. Work one case at a time:
 
 1. Read the case directory under `work/conformance/cases/<id>/`: the snapshot, the expected trace, the expected payload. Run it alone: `cd work && uv run pytest tests/test_conformance.py -k <id>`.
-2. Read the requirement the case cites in `work/conformance/README.md` and `SPEC.md`. The README is normative where the spec leaves an algorithm open.
+2. Read the requirement the case cites in `work/conformance/README.md` and the pinned specification at `../shared/contract/cwa/SPEC.md`. The README is normative where the spec leaves an algorithm open.
 3. Locate the stage. `python3 kata.py hint <id>` names it when you are stuck; it never names the line.
 4. Write the smallest test that states the behaviour and fails, in the port's own style under `work/tests/`. Then fix, then run the full suite. That is the port's red, green, refactor, and it is not optional here: a contributor who cannot show the failing test does not get the merge.
 5. `python3 kata.py status` again. Some cases are reached by two defects and pass only when both are fixed; the hint says so.

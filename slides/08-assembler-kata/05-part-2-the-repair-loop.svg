@@ -27,7 +27,7 @@
 <g transform="translate(580,0)">
 <rect x="0" y="0" width="520" height="250" fill="#FBFAF7" stroke="#181611" stroke-width="2"></rect>
 <text x="24" y="46" font-size="22" font-weight="600" fill="#CB3000">2 read the requirement</text>
-<text x="24" y="90" font-size="15" fill="#181611">conformance/README.md and SPEC.md</text>
+<text x="24" y="90" font-size="15" fill="#181611">conformance/README.md · shared/contract/cwa/SPEC.md</text>
 <text x="24" y="130" font-size="14" fill="#55524C">the README is normative where the</text>
 <text x="24" y="152" font-size="14" fill="#55524C">spec leaves an algorithm open</text>
 </g>
