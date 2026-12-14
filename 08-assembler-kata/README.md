@@ -27,7 +27,7 @@ Read the port's `docs/DESIGN.md` far enough to name the stages in order and the 
 
 **Checkpoint 1.** The worksheet's stage table, module per stage.
 
-## Part 2. Ten repairs (four to five hours)
+## Part 2. Ten repairs (three and a half hours)
 
 ```sh
 python3 kata.py status

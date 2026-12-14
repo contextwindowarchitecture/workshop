@@ -1,12 +1,12 @@
 # W8 run sheet
 
-Module: [08-assembler-kata/README.md](../../08-assembler-kata/README.md). A full day self-paced; six hours instructor-led; two hours as a conference cut (parts 1 and 2 with four defects). Needs the `assembler-python` sibling at its pin and uv; no model, no Node.
+Module: [08-assembler-kata/README.md](../../08-assembler-kata/README.md). A full day self-paced; six and a half hours instructor-led; two hours as a conference cut (parts 1 and 2 with four defects). Needs the `assembler-python` sibling at its pin and uv; no model, no Node.
 
 ## Timing, instructor-led
 
 | Minutes | Part | What you do |
 | --- | --- | --- |
-| 0 to 15 | Framing | "Four assemblers exist; the goal is contributors." The pipeline on one slide. Build the kata on the projector and run `status`: ten-ish failures. |
+| 0 to 15 | Framing | "Four assemblers exist; the goal is contributors." The pipeline on one slide. Build the kata on the projector and run `status`: 18 failures. |
 | 15 to 45 | Part 1 | The stages and their modules, from DESIGN.md. The four exits. One case directory opened and read aloud. |
 | 45 to 150 | Part 2, first half | Repairs. Insist on the failing test before the fix; walk the room and ask to see the red run. |
 | 150 to 165 | Break | |
