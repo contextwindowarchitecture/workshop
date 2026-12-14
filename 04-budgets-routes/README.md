@@ -83,7 +83,7 @@ The first counts every text the large route renders with `estimate-utf8/v1` and 
 
 **Checkpoint 4.** The worst ratio you measured, the margin you would set for this model, and why a tokenizer can never be passed under a published id.
 
-## Lab D. The budget cases (30 minutes)
+## Lab D. The budget cases (55 minutes)
 
 The specification ships conformance cases for exactly these rules, vendored under `shared/contract/cwa/conformance/cases/`. Predict each, run it, reveal it:
 
