@@ -4,12 +4,12 @@
 <foreignObject x="0" y="0" width="1920" height="1080">
 <div xmlns="http://www.w3.org/1999/xhtml" style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 80px 120px; background: #F1F0EC; color: #181611; font-family: 'Space Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 22px; letter-spacing: 0.08em; color: #55524C">
-<span>AGENDA · THREE AND A HALF HOURS INSTRUCTOR-LED</span>
+<span>AGENDA · FOUR HOURS INSTRUCTOR-LED</span>
 <span>02 / 12</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Read the runs others committed</h2>
-<p style="margin: 0; font-size: 28px; color: #383530">Lab A runs here alone. Labs B and C read the <span style="font-family: 'IBM Plex Mono', monospace">examples</span> and <span style="font-family: 'IBM Plex Mono', monospace">benchmark</span> siblings; clone the benchmark before the session.</p>
+<p style="margin: 0; font-size: 28px; color: #383530">Labs A and C run here alone. Lab B reads the <span style="font-family: 'IBM Plex Mono', monospace">examples</span> sibling; Lab C's run is vendored under <span style="font-family: 'IBM Plex Mono', monospace">data/domain2/</span>.</p>
 </div>
 <svg xmlns="http://www.w3.org/2000/svg" width="1680" height="400" viewBox="0 0 1680 400" role="img" aria-label="240 minute timeline: framing 10, part 1 30, lab A 30, break 10, lab B 60, lab C 60, break 10, lab D and close 30. Conference cut is part 1, lab A, and lab C's two tables projected, 60 minutes.">
 <g font-family="IBM Plex Mono, monospace">

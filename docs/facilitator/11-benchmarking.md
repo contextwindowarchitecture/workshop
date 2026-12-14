@@ -1,6 +1,6 @@
 # W11 run sheet
 
-Module: [11-benchmarking/README.md](../../11-benchmarking/README.md). Half a day self-paced; three and a half hours instructor-led; 60 minutes as a conference cut (part 1, Lab A, and Lab C's two tables projected). Model-free. Lab B needs the `examples` sibling. Lab C reads the recorded Domain 2 run vendored under `11-benchmarking/data/domain2/`, so it needs no sibling; the `benchmark` sibling, whose model cache is about half a gigabyte, matters only to replay a run of your own.
+Module: [11-benchmarking/README.md](../../11-benchmarking/README.md). Half a day self-paced; four hours instructor-led; 60 minutes as a conference cut (part 1, Lab A, and Lab C's two tables projected). Model-free. Lab B needs the `examples` sibling. Lab C reads the recorded Domain 2 run vendored under `11-benchmarking/data/domain2/`, so it needs no sibling; the `benchmark` sibling, whose model cache is about half a gigabyte, matters only to replay a run of your own.
 
 ## Timing, instructor-led
 

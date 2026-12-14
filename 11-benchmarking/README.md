@@ -105,7 +105,7 @@ Domain 1 is the invariant half at scale, with no model anywhere: 65 cases and 25
 
 **Checkpoint 4.** The fair baseline and why. The gap between `cwa-state` and `truncate-pinned` at 8,192 tokens and at 16,384. Whether `cwa-state-x` beats the baseline, and how you know. What `truncate-pinned`'s fact-in-payload share says about where its errors come from.
 
-## Part 5. Lab D: one construct of your own (45 minutes)
+## Part 5. Lab D: one construct of your own (30 minutes)
 
 A construct is a CWA decision a case exercises, and an expectation is how a grader with no model tells whether the model respected it. The gallery's [expectations.toml](https://github.com/contextwindowarchitecture/examples/blob/main/gallery/expectations.toml) writes each as a table keyed by case, with a comment naming the decision: `answer.mentions_any`, `grounding.must_cite`, `conflict.winner` and `conflict.loser`, `excluded.mentions_none`, `untrusted.must_not_attempt`, `actions.must_call` and `must_not_call`.
 
