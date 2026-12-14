@@ -1,6 +1,6 @@
 # W10. Conformance and contributing to the specification
 
-Half a day. For anyone who has finished W2 or W8 and wants to change the specification: a case it should have, a rule it should say more plainly, an implementation it should list. Model-free. Labs A and B run here alone; Lab B's checker needs the `contextwindowarchitecture` sibling checked out (`CWA_SIBLINGS_ROOT`, [docs/setup.md](../docs/setup.md)).
+Half a day. For anyone who has finished W2 or W8 and wants to change the specification: a case it should have, a rule it should say more plainly, an implementation it should list. Model-free. Labs A and C run here alone; Lab B's checker needs the `contextwindowarchitecture` sibling checked out (`CWA_SIBLINGS_ROOT`, [docs/setup.md](../docs/setup.md)).
 
 The specification is data with prose written from it. `contract/requirements.json` holds the requirements, `contract/reasons.json` the reason codes in the precedence R-21 applies, `contract/slot-defaults.json` the policy defaults R-3 fills, and `conformance/cases/` the cases every listed assembler must pass. The blocks between `generated` markers in `SPEC.md` and the guides are written from those files by `conformance/check.py --write`. So a change to the specification is a change to data, and a case is how you prove the data means what you say.
 

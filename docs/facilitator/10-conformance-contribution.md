@@ -1,6 +1,6 @@
 # W10 run sheet
 
-Module: [10-conformance-contribution/README.md](../../10-conformance-contribution/README.md). Half a day self-paced; three and a half hours instructor-led; 60 minutes as a conference cut (part 1 and part 2). Model-free. Lab B needs the `contextwindowarchitecture` sibling; without it, show `check.py`'s output from your own run and skip to Lab C.
+Module: [10-conformance-contribution/README.md](../../10-conformance-contribution/README.md). Half a day self-paced; four hours instructor-led; 60 minutes as a conference cut (part 1 and part 2). Model-free. Lab B needs the `contextwindowarchitecture` sibling; without it, show `check.py`'s output from your own run and skip to Lab C.
 
 The module does not depend on the published corpus having a gap. Participants pick one of W8's eleven defects and write the case that isolates it; the worked example happens to be the one defect that was uncovered when the module was written. If the corpus has since caught up, say so in the framing and point at Part 4: the comparison with the published case is part of the lesson.
 
