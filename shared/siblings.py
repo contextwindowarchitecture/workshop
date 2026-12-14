@@ -10,7 +10,6 @@ repository, the way assembler-demo and the viability benchmark do, so each repos
       assembler-demo/               the inspector, the adapters, the MCP servers
       examples/                     Fernway, the help-center bot and agent the labs build on
       website/                      the pages W0 and W6 use; serve it locally or use the live site
-      integrations/                 the fullsend seam W9 module D studies
       benchmark/                    the viability benchmark, Domains 1 and 2, whose committed runs W11 reads
 
 The root defaults to the parent of this repository. Set CWA_SIBLINGS_ROOT to an absolute or relative path to put the
@@ -43,7 +42,6 @@ SIBLINGS = {
     "assembler-demo": "inspector, adapters, MCP servers, scenarios",
     "examples": "Fernway: 01-docs-qa to 05-production and bench",
     "website": "the pages W0 and W6 use (optional: the live site works too)",
-    "integrations": "the fullsend seam (W9 module D only)",
     "benchmark": "the viability benchmark's committed Domain 1 and 2 runs (W11 only)",
 }
 

@@ -1,4 +1,4 @@
-"""What the Go package `briefing` in integrations/fullsend shares with this Python port: the item and batch shape, the
+"""What the Go package `briefing` in integrations/fullsend (at commit bc0d9ca) shares with this Python port: the item and batch shape, the
 freeze, the assembler call and the handoff to a runtime.
 
 A host that already has a notion of who may speak (here: repository permission) becomes a CWA application by writing

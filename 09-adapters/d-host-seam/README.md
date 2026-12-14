@@ -1,8 +1,8 @@
 # W9 module D. Host and framework seams
 
-Half a day. For the owners of a host system that already decides who may speak: a code forge, a ticketing system, a chat platform, an agent runner. Model-free. Everything runs in this directory; the `integrations` sibling is optional and adds the Go original to compare against.
+Half a day. For the owners of a host system that already decides who may speak: a code forge, a ticketing system, a chat platform, an agent runner. Model-free. Everything runs in this directory. The Go original is the fullsend tree of the `integrations` repository at commit bc0d9ca, the last before its removal; nothing here reads it.
 
-The worked example is [fullsend](https://github.com/contextwindowarchitecture/integrations/tree/main/fullsend), autonomous SDLC agents on Git forges, as the `integrations` repository prototypes it in Go. Today a fullsend agent starts from one prompt, "Run the agent task", and reads the issue thread itself with `gh`: a maintainer's comment, a drive-by's comment, the bot's own earlier comment and an instruction hidden in an HTML comment all arrive in one tool result. The integration moves that reading before the sandbox starts, into producers, and assembles a briefing. Repository permission decides who is `user` in the thread and whose words are evidence; the wording decides nothing.
+The worked example is [fullsend](https://github.com/contextwindowarchitecture/integrations/tree/bc0d9ca/fullsend), autonomous SDLC agents on Git forges, as the `integrations` repository prototyped it in Go. Today a fullsend agent starts from one prompt, "Run the agent task", and reads the issue thread itself with `gh`: a maintainer's comment, a drive-by's comment, the bot's own earlier comment and an instruction hidden in an HTML comment all arrive in one tool result. The integration moves that reading before the sandbox starts, into producers, and assembles a briefing. Repository permission decides who is `user` in the thread and whose words are evidence; the wording decides nothing.
 
 This module ports the triage briefing's producers to Python and proves the port by digest ([docs/assemblers.md](../../docs/assemblers.md) on why the record is language-neutral): the snapshot you freeze has the digest the Go integration committed, and the Python assembler renders the same payload bytes assembler-go did. Then it uses two of the Go integration's review scenarios for the two things a host must do with a trace: score it, and act on a refusal.
 
@@ -43,7 +43,7 @@ uv run after.py --compare      # not written yet
 uv run pytest                  # eight fail: six of the triage briefing until the port agrees, one each for Labs 2 and 3
 ```
 
-Write the seven functions in [labs/producers.py](labs/producers.py) against the Go originals in `integrations/fullsend/briefing/governance.go` and `triage.go` (the docstring lists them). [briefing.py](briefing.py) is the shared half: `new_item()` fills the eight required fields and sets trust from authority, `batch()` binds the producer identity outside the items, `freeze()` builds the snapshot with the Go package's constants, so a correct port has the same digest. The fixture [fixtures/issue-7811.json](fixtures/issue-7811.json) is the forge read; the registry holds the route policy and profile.
+Write the seven functions in [labs/producers.py](labs/producers.py) against the Go originals, [governance.go](https://github.com/contextwindowarchitecture/integrations/blob/bc0d9ca/fullsend/briefing/governance.go) and [triage.go](https://github.com/contextwindowarchitecture/integrations/blob/bc0d9ca/fullsend/briefing/triage.go) (the docstring lists them). [briefing.py](briefing.py) is the shared half: `new_item()` fills the eight required fields and sets trust from authority, `batch()` binds the producer identity outside the items, `freeze()` builds the snapshot with the Go package's constants, so a correct port has the same digest. The fixture [fixtures/issue-7811.json](fixtures/issue-7811.json) is the forge read; the registry holds the route policy and profile.
 
 The duties, in the order the tests bite:
 
@@ -83,7 +83,7 @@ Pick a system you run that already knows who may speak. On the worksheet:
 - one refusal and the outcome it becomes in that system;
 - what the system has no source for today, which is the producers' gain rather than CWA's.
 
-The Go integration's README has a section called "Questions a maintainer will ask". Read it before you present yours.
+The Go integration's [README](https://github.com/contextwindowarchitecture/integrations/blob/bc0d9ca/fullsend/README.md#questions-a-maintainer-will-ask) has a section called "Questions a maintainer will ask". Read it before you present yours.
 
 ## What is here
 
@@ -91,12 +91,12 @@ The Go integration's README has a section called "Questions a maintainer will as
 briefing.py             new_item, batch, freeze, assemble, handoff: the shared half of the Go package, in Python
 before.py / after.py    the before page; the briefing with its left-out table, span attributes and --compare
 labs/, solution/        producers.py, score.py, outcome.py; CWA_W9D_IMPL selects
-fixtures/               issue-7811.json, the forge read (fictional), vendored from integrations/fullsend
+fixtures/               issue-7811.json, the forge read (fictional), vendored from integrations/fullsend at bc0d9ca
 registry/               the triage route policy and profile, vendored
 expected/               the Go integration's digests for all six scenarios, and the three review records Labs 2 and 3 read
 scenarios/              the triage briefing as the solution freezes it: snapshot, trace, payload (uv run scenarios.py --check)
 ```
 
-Vendored files are from [contextwindowarchitecture/integrations](https://github.com/contextwindowarchitecture/integrations) (Apache-2.0). Repositories, issues and people in them are fictional.
+Vendored files are from [contextwindowarchitecture/integrations at bc0d9ca](https://github.com/contextwindowarchitecture/integrations/tree/bc0d9ca/fullsend) (Apache-2.0), the last commit that holds fullsend. Repositories, issues and people in them are fictional.
 
 Facilitator run sheet: [docs/facilitator/09d-host-seam.md](../../docs/facilitator/09d-host-seam.md). Worksheet: [WORKSHEET.md](WORKSHEET.md).

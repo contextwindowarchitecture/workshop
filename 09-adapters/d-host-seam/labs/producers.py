@@ -1,4 +1,4 @@
-"""Your port of fullsend's triage producers. The Go originals are integrations/fullsend/briefing/{governance,triage}.go;
+"""Your port of fullsend's triage producers. The Go originals are integrations/fullsend/briefing/{governance,triage}.go at commit bc0d9ca;
 the README's Lab 1 walks the duties. briefing.py gives new_item(), batch(), freeze(), instant(). The test of success is
 exact: scenarios/triage-7811/snapshot.json must come out with the same digest, trace and payload as the Go integration.
 

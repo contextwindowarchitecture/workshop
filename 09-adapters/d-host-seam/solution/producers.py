@@ -1,4 +1,4 @@
-"""The triage briefing's producers, ported from integrations/fullsend/briefing/{governance,triage}.go.
+"""The triage briefing's producers, ported from integrations/fullsend/briefing/{governance,triage}.go at commit bc0d9ca.
 
 Each reads one source of the forge read with read-level credentials and proposes items. Who wrote a comment decides its
 slot and authority, never what the comment says (R-1, R-7, R-10): repository permission at or above the route's

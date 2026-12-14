@@ -29,7 +29,6 @@ The workshops do not vendor the examples, the assemblers or the website. They ex
   assembler-demo/              inspector, adapters, MCP servers, scenarios
   examples/                    Fernway: the help-center bot and agent the labs build on
   website/                     optional; the live site at contextwindowarchitecture.io works too
-  integrations/                W9 module D only
   benchmark/                   optional; W11 vendors the Domain 2 run it reads, and reads another only with --sibling
 ```
 
