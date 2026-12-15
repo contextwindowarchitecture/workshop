@@ -63,8 +63,8 @@ def build(which: str | None = None):
         build_snapshot = producers.triage if state["route"] == "triage" else producers.review
         return {"document": build_snapshot(state["read"], route, profile, state["budget"]), "path": state["path"] + ["freeze"]}
 
-    def assemble(state: RunState) -> RunState:
-        result = briefing.assemble(state["document"])
+    def assemble_node(state: RunState) -> RunState:
+        result = briefing.assemble(state["document"])  # the assembler's; this node only carries its result into the state
         h = briefing.handoff(state["document"], result)
         return {"result": result, "attributes": h["attributes"], "messages": messages_from(h) if result.payload is not None else [],
                 "path": state["path"] + ["assemble"]}
@@ -88,7 +88,7 @@ def build(which: str | None = None):
         return {"outcome": outcome_module.host_outcome(state["document"], state["result"].trace), "path": state["path"] + ["refused"]}
 
     g = StateGraph(RunState)
-    for name, fn in (("read", read), ("freeze", freeze), ("assemble", assemble), ("model", model), ("post", post), ("refused", refused)):
+    for name, fn in (("read", read), ("freeze", freeze), ("assemble", assemble_node), ("model", model), ("post", post), ("refused", refused)):
         g.add_node(name, fn)
     g.add_edge(START, "read")
     g.add_edge("read", "freeze")
