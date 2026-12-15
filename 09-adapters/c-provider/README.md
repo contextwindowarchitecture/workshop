@@ -23,7 +23,7 @@ The specification's own example snapshot, rendered under both renderers, and ref
 
 ## Part 1. Read the reference (20 minutes)
 
-The same mapping exists in JavaScript in `assembler-demo/src/provider/` and in Go in fullsend's [handoff.go](https://github.com/contextwindowarchitecture/integrations/blob/bc0d9ca/fullsend/briefing/handoff.go) ([docs/assemblers.md](../../docs/assemblers.md)). Read [solution/provider.py](solution/provider.py) for the OpenAI-compatible mapping and for `to_anthropic_request()`, the same payload for the Messages API with a cache breakpoint placed on a block boundary. Then:
+The same mapping exists in JavaScript in `assembler-demo/src/provider/` ([docs/assemblers.md](../../docs/assemblers.md)). Read [solution/provider.py](solution/provider.py) for the OpenAI-compatible mapping and for `to_anthropic_request()`, the same payload for the Messages API with a cache breakpoint placed on a block boundary. Then:
 
 ```sh
 uv run send.py
@@ -64,7 +64,7 @@ The text hashes are identical, and the diff is one marker. The breakpoint is a `
 ## After this module
 
 - Add a provider your team uses, keep the two hashes equal, and commit the snippet generator with it.
-- Module D studies a host, fullsend, where the adapter's other direction matters: the host's permissions become authority.
+- Module D studies a host, a GitHub repository worked by a LangGraph agent, where the adapter's other direction matters: the host's permissions become authority.
 
 ## Covers
 

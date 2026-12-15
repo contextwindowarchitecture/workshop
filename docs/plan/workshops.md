@@ -215,7 +215,7 @@ These apply to every workshop and are not repeated below.
 - **Calls to action**
   - Add the snapshot digest and refusal reason to your existing observability dashboards.
 - **Covers**: R-12, R-17, R-19, R-20, R-21, R-22, R-23.
-- **Reuses**: `examples/05-production`, `integrations/fullsend/README.md` at bc0d9ca, §4.5 and §4.6.
+- **Reuses**: `examples/05-production`.
 
 ### W8. Inside the assembler: the repair kata
 
@@ -265,13 +265,13 @@ The word "adapter" names four different things around an assembler. Each is one 
 - Outcomes: can add a new provider without touching assembly.
 
 **Module D. Host and framework seams**
-- Objectives: where assembly sits in an agent framework, and how an existing host's permission model becomes authority. The fullsend integration is the worked example: repository permission decides who is `user` in history and whose words are evidence, the hidden HTML-comment injection is escaped, a comment flood is deduped and capped per author, and a policy bug that drops a high-severity finding is visible in the trace before the fix.
+- Objectives: where assembly sits in an agent framework, and how an existing host's permission model becomes authority. The worked example is a LangGraph agent that triages and reviews on a GitHub repository: repository permission decides who is `user` in history and whose words are evidence, the hidden HTML-comment injection is escaped, a comment flood is deduped and capped per author, and a policy bug that drops a high-severity finding is visible in the trace before the fix.
 - Goals: build a briefing producer set for a host of your choice, map one refusal to a host outcome, and write the before and after pages.
 - Outcomes: a pattern for integrating CWA into a system that already has its own notion of who is allowed to speak.
 
-- **Calls to action**: contribute an adapter back to `examples`, `assembler-demo` or `integrations`.
+- **Calls to action**: contribute an adapter back to `examples` or `assembler-demo`.
 - **Covers**: A: R-1, R-2, R-9, R-10, R-13, R-14, R-15, R-18. B: R-17, R-21, R-23. C: R-7, R-16, §1 handoff. D: R-6, R-7, R-10, R-11, R-24, R-26.
-- **Reuses**: `assembler-demo/producers/retrieval.py` (a LlamaIndex adapter in all but name), `examples/04-tools/tools.py`, `assembler-demo/adapters/`, `src/harness/compare.mjs`, `src/provider/`, `integrations/fullsend/` at bc0d9ca.
+- **Reuses**: `assembler-demo/producers/retrieval.py` (a LlamaIndex adapter in all but name), `examples/04-tools/tools.py`, `assembler-demo/adapters/`, `src/harness/compare.mjs`, `src/provider/`.
 
 ### W10. Conformance and contributing to the specification
 

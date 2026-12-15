@@ -2,7 +2,7 @@
 
 A refusal is an outcome of a valid snapshot, not an error. Each one tells the application something specific, and the
 application decides what the user sees, what gets retried, and what goes to a person (R-12, R-17). This table is the
-fullsend integration's state diagram applied to the account agent; W9 module D studies the original.
+account agent's; W9 module D maps the same refusals to a GitHub host's outcomes.
 """
 
 from __future__ import annotations
