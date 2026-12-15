@@ -11,7 +11,7 @@
 <h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Four half days, each taught alone</h2>
 <p style="margin: 0; font-size: 28px; color: #383530">Every module runs in its own directory with uv and no model. The orange strip under a bar is that module's conference cut.</p>
 </div>
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="600" viewBox="0 0 1680 600" role="img" aria-label="Module A, 240 minutes: framing, part 1, lab 1 retriever, break, lab 2 memory, lab 3 MCP, break, part 5. Module B, 150 minutes: framing, part 1, the lab, break, part 3, close. Module C, 150 minutes: framing, part 1, the lab, break, part 3, close. Module D, 240 minutes: framing, part 1, lab 1 the port, break, lab 2 scorer, lab 3 refusal, part 5 and close.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="600" viewBox="0 0 1680 600" role="img" aria-label="Module A, 240 minutes: framing, part 1, lab 1 retriever, break, lab 2 memory, lab 3 MCP, break, part 5. Module B, 150 minutes: framing, part 1, the lab, break, part 3, close. Module C, 150 minutes: framing, part 1, the lab, break, part 3, close. Module D, 240 minutes: framing, part 1, lab 1 producers, break, lab 2 scorer, lab 3 refusal, part 5 and close.">
 <g font-family="IBM Plex Mono, monospace">
 <g transform="translate(0,0)">
 <text x="0" y="20" font-size="18" font-weight="600" fill="#181611">A · TOOL-TO-PRODUCER · 240 MIN</text>
@@ -65,7 +65,7 @@
 <rect x="1190" y="34" width="210" height="56" fill="#992500"></rect>
 <rect x="1400" y="34" width="280" height="56" fill="#181611"></rect>
 <rect x="70" y="94" width="210" height="8" fill="#166EB9"></rect><rect x="980" y="94" width="210" height="8" fill="#166EB9"></rect>
-<g font-size="19" font-weight="600" fill="#FBFAF7"><text x="84" y="69">part 1</text><text x="296" y="69">lab 1 · the port</text><text x="996" y="69">lab 2 · score</text><text x="1206" y="69">lab 3 · refuse</text><text x="1416" y="69">part 5 · your host</text></g>
+<g font-size="19" font-weight="600" fill="#FBFAF7"><text x="84" y="69">part 1</text><text x="296" y="69">lab 1 · producers</text><text x="996" y="69">lab 2 · score</text><text x="1206" y="69">lab 3 · refuse</text><text x="1416" y="69">part 5 · your host</text></g>
 <text x="0" y="128" font-size="16" fill="#55524C">cut 60 min: part 1 and lab 2</text>
 </g>
 </g>

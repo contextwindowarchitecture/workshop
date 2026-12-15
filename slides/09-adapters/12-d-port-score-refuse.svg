@@ -8,20 +8,20 @@
 <span>12 / 13</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Port by digest, score the trace, act on a refusal</h2>
-<p style="margin: 0; font-size: 28px; color: #383530">A second language joins an integration by matching the first one's committed record.</p>
+<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Build to the record, score the trace, act on a refusal</h2>
+<p style="margin: 0; font-size: 28px; color: #383530">Producers are proved by matching the committed record. A refusal is an edge the graph takes before any model runs.</p>
 </div>
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="640" viewBox="0 0 1680 640" role="img" aria-label="Lab 1: the Go producers ported to Python, proven when the snapshot digest equals the Go record. Lab 2: route v1 dropped a high-severity prior finding; v2 protects memory. Lab 3: a refusal becomes a host outcome with no sandbox, span attributes and a comment written from the trace.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="640" viewBox="0 0 1680 640" role="img" aria-label="Lab 1: the producers, proven when the snapshot digest equals the committed record. Lab 2: route v1 dropped a high-severity prior finding; v2 protects memory. Lab 3: a refusal becomes a host outcome: the model node never runs, run metadata and a comment written from the trace.">
 <g font-family="IBM Plex Mono, monospace">
 <rect x="0" y="0" width="540" height="640" fill="#FBFAF7" stroke="#CB3000" stroke-width="2"></rect>
-<text x="24" y="40" font-size="17" font-weight="600" fill="#CB3000">LAB 1 · THE PORT · 90 MIN</text>
-<rect x="24" y="64" width="220" height="80" fill="#181611"></rect><text x="40" y="98" font-size="16" fill="#FBFAF7">Go original</text><text x="40" y="124" font-size="13" fill="#C6C4BF">governance.go, triage.go</text>
+<text x="24" y="40" font-size="17" font-weight="600" fill="#CB3000">LAB 1 · THE PRODUCERS · 90 MIN</text>
+<rect x="24" y="64" width="220" height="80" fill="#181611"></rect><text x="40" y="98" font-size="16" fill="#FBFAF7">the record</text><text x="40" y="124" font-size="13" fill="#C6C4BF">scenarios/triage-7811</text>
 <text x="256" y="112" font-size="26" font-weight="600" fill="#181611">=</text>
-<rect x="292" y="64" width="224" height="80" fill="#CB3000"></rect><text x="308" y="98" font-size="16" fill="#FBFAF7">your Python</text><text x="308" y="124" font-size="13" fill="#FFE5D8">labs/producers.py</text>
+<rect x="292" y="64" width="224" height="80" fill="#CB3000"></rect><text x="308" y="98" font-size="16" fill="#FBFAF7">your producers</text><text x="308" y="124" font-size="13" fill="#FFE5D8">labs/producers.py</text>
 <text x="24" y="172" font-size="14" fill="#55524C">same snapshot digest, same payload bytes</text>
 <g font-family="Space Grotesk, sans-serif" font-size="17" fill="#181611">
 <text x="24" y="216">1  governance pinned and verified</text>
-<text x="24" y="246">2  the query templated by dispatch</text>
+<text x="24" y="246">2  the query templated from the event</text>
 <text x="24" y="276">3  state current and scoped</text>
 <text x="24" y="306">4  the thread splits by permission</text>
 <text x="24" y="336">5  duplicates, one scored item each</text>
@@ -30,7 +30,7 @@
 </g>
 <g font-family="Space Grotesk, sans-serif" font-size="16" fill="#55524C">
 <text x="24" y="452">One character off in one body, and the</text>
-<text x="24" y="476">digest differs. The test names the scenario,</text>
+<text x="24" y="476">digest differs. The test names the record,</text>
 <text x="24" y="500">not the field: diff against the committed</text>
 <text x="24" y="524">scenarios/triage-7811/snapshot.json.</text>
 </g>
@@ -52,14 +52,14 @@
 <text x="1164" y="84" font-size="17" fill="#FBFAF7">evidence_required</text>
 <text x="1164" y="112" font-size="15" fill="#C6C4BF">recovery: precompute_summary</text>
 <g font-family="Space Grotesk, sans-serif" font-size="17" fill="#FBFAF7">
-<text x="1164" y="168">no sandbox starts</text>
-<text x="1164" y="200">the span carries the reason</text>
+<text x="1164" y="168">the model node never runs</text>
+<text x="1164" y="200">the run metadata carries the reason</text>
 <text x="1164" y="224">and the recovery action</text>
 <text x="1164" y="256">the work item gets a comment</text>
 <text x="1164" y="280">written from the trace</text>
 </g>
 <text x="1164" y="326" font-size="15" fill="#166EB9">a model wrote none of it</text>
-<text x="1164" y="386" font-size="15" font-weight="600" fill="#C6C4BF">CHECKPOINT 4 · THE COMMENT, THE SPAN</text>
+<text x="1164" y="386" font-size="15" font-weight="600" fill="#C6C4BF">CHECKPOINT 4 · THE COMMENT, THE METADATA</text>
 <g font-family="Space Grotesk, sans-serif" font-size="15" fill="#77746F">
 <text x="1164" y="420">What does the comment say, in the</text><text x="1164" y="446">host’s own words?</text><text x="1164" y="472"></text><text x="1164" y="498">Which span attributes?</text><text x="1164" y="524"></text><text x="1164" y="550"></text><text x="1164" y="576"></text>
 </g>

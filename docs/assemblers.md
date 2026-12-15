@@ -4,7 +4,7 @@ The labs are Python and run the reference assembler. Four implementations pass t
 
 ## What never changes
 
-- **The record.** Snapshot, trace and payload are the published JSON shapes. A snapshot frozen by a Go application assembles to the same bytes under the Python assembler; W9 module D proves it on fullsend's committed scenarios, and the demo's four-way agreement proves it on any snapshot.
+- **The record.** Snapshot, trace and payload are the published JSON shapes. A snapshot frozen by an application in any language assembles to the same bytes under every conformant assembler; the demo's four-way agreement in W9 module B proves it on any snapshot.
 - **The outcomes.** Assembled, refused with a trace and no payload, rejected before assembly with problems and no trace, or stopped for a component the implementation does not provide. Every port names them differently and means the same thing.
 - **The components.** Every port provides the required tokenizers `fixture-whitespace/v1` and `estimate-utf8/v1` and the required renderers `fixture-xml/v1` and `cwa-messages/v1`, and all four also provide the optional `cwa-message-blocks/v1`. An application tokenizer goes in under an id of its own; a published id is refused before assembly in every port (R-16). No port takes an application renderer.
 - **The adapter protocol** (W9 module B): snapshot on stdin; exit 0 with `{payload, trace}`, exit 2 rejected, exit 3 "`<component> <id> is not provided`". The demo and the viability benchmark drive all four through it.
@@ -41,7 +41,7 @@ The Python port is the only one that accepts a renderer of the application's own
 | W9a | The adapter pattern (native output to items, provenance from the tool's own identifiers, suppressed entries reported) is language-neutral; the retriever, memory and MCP libraries are not. |
 | W9b | The module's harness drives any of the four through the protocol; the table above has each port's adapter command. The four-way agreement is the check that matters when a port disagrees. |
 | W9c | The provider adapter adds no text in any language. `assembler-demo/src/provider/` has the OpenAI-compatible and Anthropic mappings in JavaScript. |
-| W9d | The worked example is Go (`integrations/fullsend` at commit bc0d9ca, the last before its removal; assembler-go); the module ports its producers to Python and proves the port by digest, which is how a second language joins an integration. |
+| W9d | The host is a GitHub repository and the framework a LangGraph graph. The producers are Python against the pinned `assembler-python`, and the labs are checked against the committed records, so no second assembler is involved. |
 | W10, W11 | The specification's checker and generators are Python; the viability benchmark's Domain 1 runs all four ports as black boxes and reports them side by side. |
 | Capstones | A team may build a capstone in TypeScript, Go or Rust against the same data and policy files: the gate's checks are over the record (snapshots, traces, outcomes), which is language-neutral, and a port of `app.py` is a day's work on top of the day. |
 
