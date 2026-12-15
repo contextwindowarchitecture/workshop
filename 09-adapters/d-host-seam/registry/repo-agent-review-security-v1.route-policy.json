@@ -1,14 +1,14 @@
 {
-  "route": "fullsend/triage",
-  "version": "fullsend-triage/v1",
+  "route": "repo-agent/review-security",
+  "version": "repo-agent-review-security/v1",
   "clock_skew_seconds": 5,
   "parser": true,
+  "requires_evidence": true,
   "producers": {
     "agent-registry": {
       "kind": "policy",
       "slots": [
         "governance.instructions",
-        "governance.examples",
         "governance.output_contract"
       ]
     },
@@ -18,7 +18,7 @@
         "governance.instructions"
       ]
     },
-    "forge-state": {
+    "github-state": {
       "kind": "state",
       "slots": [
         "state.task",
@@ -31,25 +31,19 @@
         "interaction.query"
       ]
     },
-    "forge-thread": {
-      "kind": "interaction",
-      "slots": [
-        "interaction.history"
-      ]
-    },
-    "forge-observer": {
+    "github-diff": {
       "kind": "retrieval",
       "slots": [
         "evidence.tool_results"
       ]
     },
-    "duplicate-index": {
+    "ci-checks": {
       "kind": "retrieval",
       "slots": [
-        "evidence.knowledge"
+        "evidence.tool_results"
       ]
     },
-    "run-memory": {
+    "review-memory": {
       "kind": "memory",
       "slots": [
         "interaction.memory"
@@ -71,35 +65,13 @@
         "user"
       ]
     },
-    "evidence.knowledge": {
-      "min_relevance": 0.55,
-      "required_scope": [
-        "tenant"
-      ],
-      "order_by": [
-        "-relevance"
-      ],
-      "max_per_source": 1,
-      "max_tokens": 6000
-    },
     "evidence.tool_results": {
       "required_scope": [
         "tenant",
         "task"
       ],
-      "order_by": [
-        "-freshness"
-      ],
-      "dedupe": "exact",
-      "max_per_source": 2,
-      "max_tokens": 8000
-    },
-    "interaction.history": {
-      "required_scope": [
-        "tenant",
-        "task"
-      ],
-      "max_tokens": 12000
+      "supersede": "source",
+      "min_included": 1
     },
     "interaction.memory": {
       "source_prefix": "run:",
@@ -107,6 +79,28 @@
         "tenant",
         "task"
       ]
+    }
+  },
+  "fitting_order": [
+    {
+      "slot": "interaction.memory",
+      "action": "omit"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "action": "compress"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "action": "omit"
+    }
+  ],
+  "facts": {
+    "ci.unit-tests.status": {
+      "precedence": [
+        "ci-checks"
+      ],
+      "on_unresolved": "surface"
     }
   }
 }

@@ -1,10 +1,11 @@
-"""What the Go package `briefing` in integrations/fullsend (at commit bc0d9ca) shares with this Python port: the item and batch shape, the
-freeze, the assembler call and the handoff to a runtime.
+"""What the repository agent's producers share: the item and batch shape, the freeze, the assembler call and the handoff into
+the LangGraph graph's messages.
 
-A host that already has a notion of who may speak (here: repository permission) becomes a CWA application by writing
-producers that read the host with read credentials, freezing a snapshot before anything else runs, and handing the
-payload to the runtime in the places the runtime already takes text. Nothing here calls a model. The constants are the
-Go package's, so a snapshot frozen here has the digest the Go integration committed.
+A host that already has a notion of who may speak (here: GitHub repository permission) becomes a CWA application by
+writing producers that read the host with a read-only token, freezing a snapshot before the graph's model node runs, and
+handing the payload to the graph in the two places it already takes text: the system message and the human message.
+Nothing here calls a model. The constants are the route's, so a snapshot frozen here has the digest the committed record
+holds.
 """
 
 from __future__ import annotations
@@ -21,22 +22,21 @@ from cwa import assemble as cwa_assemble
 HERE = Path(__file__).resolve().parent
 TOKENIZER = "estimate-utf8/v1"   # the published estimate; the 20% margin covers its error (R-16)
 RENDERER = "cwa-messages/v1"     # system entries, one user message, tools (R-7)
-WINDOW = 200_000                 # the model's context limit; budget.input is the briefing's share, the rest is the runtime's
+WINDOW = 200_000                 # the model's context limit; budget.input is the briefing's share, the rest is the graph's
 MARGIN_PERCENT = 20
-SYSTEM_SEPARATOR = "\n\n"        # the only text the handoff adds; the attributes hash what the runtime receives
+SYSTEM_SEPARATOR = "\n\n"        # the only text the handoff adds; the attributes hash what the model node receives
 
 
 def read(fixture: str = "issue-7811") -> dict[str, Any]:
-    """A forge read: everything a host-side producer fetched before the sandbox starts (fixtures/, fictional)."""
+    """A GitHub read: everything a producer fetched with a read-only token before the graph runs (fixtures/, fictional)."""
     return json.loads((HERE / "fixtures" / f"{fixture}.json").read_text(encoding="utf-8"))
 
 
-def registry(route_version: str = "fullsend-triage/v1") -> tuple[dict[str, Any], dict[str, Any]]:
-    """The route policy and the profile for a route version, from registry/."""
-    route = json.loads((HERE / "registry" / f"{route_version.split('/')[0]}.route-policy.json").read_text(encoding="utf-8"))
-    assert route["version"] == route_version, route_version
-    profile = next(json.loads(p.read_text(encoding="utf-8")) for p in (HERE / "registry").glob("*.profile.json")
-                   if json.loads(p.read_text(encoding="utf-8"))["route_policy_version"] == route_version)
+def registry(route_version: str = "repo-agent-triage/v1") -> tuple[dict[str, Any], dict[str, Any]]:
+    """The route policy and the profile for a route version, from registry/ (R-20: a version is a file, found by its name)."""
+    docs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "registry").glob("*.json"))]
+    route = next(d for d in docs if d.get("version") == route_version and "producers" in d)
+    profile = next(d for d in docs if d.get("route_policy_version") == route_version and "placement" in d)
     return route, profile
 
 
@@ -85,9 +85,9 @@ def digest(text: str) -> str:
 
 
 def handoff(document: dict[str, Any], result: AssemblyResult) -> dict[str, Any]:
-    """The payload mapped onto the two inputs every fullsend runtime already takes: the agent definition (the system
-    entries, joined) and the prompt (the one user message), with the span attributes the run's root span records.
-    A refusal has no definition or prompt, only attributes: no sandbox starts (R-17)."""
+    """The payload mapped onto the two inputs the graph's model node already takes: the agent definition (the system
+    entries, joined, the SystemMessage) and the prompt (the one user message, the HumanMessage), with the attributes the
+    run's metadata records. A refusal has no definition or prompt, only attributes: the model node never runs (R-17)."""
     trace = result.trace
     attrs: dict[str, Any] = {"cwa.route": document["route_policy"]["route"], "cwa.profile.id": trace["profile"]["id"],
                              "cwa.profile.version": trace["profile"]["version"], "cwa.snapshot_digest": trace["context"]["snapshot_digest"],

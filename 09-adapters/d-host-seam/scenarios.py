@@ -1,4 +1,5 @@
-"""The committed scenario: the triage briefing's snapshot, trace and payload as the solution builds them now.
+"""The committed records: the triage briefing and the three security-review attempts as the solution builds them now.
+Each is a snapshot, its trace and, when assembled, its payload. Lab 1 is checked against the first; Labs 2 and 3 read the other three.
 
     uv run scenarios.py --check
     uv run scenarios.py --write
@@ -12,20 +13,32 @@ import sys
 from pathlib import Path
 
 import after
+import briefing
+from solution import producers
 
 SCENARIOS = Path(__file__).parent / "scenarios"
+REVIEWS = {"review-7820-tight-v1": ("repo-agent-review-security/v1", 840),
+           "review-7820-tight-v2": ("repo-agent-review-security/v2", 840),
+           "review-7820-starved-v2": ("repo-agent-review-security/v2", 760)}
 
 
 def names() -> list[str]:
-    return ["triage-7811"]
+    return ["triage-7811", *REVIEWS]
 
 
 def _json(value) -> bytes:
     return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
+def review_build(name: str) -> tuple[dict, object]:
+    version, budget = REVIEWS[name]
+    route, profile = briefing.registry(version)
+    document = producers.review(briefing.read("pr-7820"), route, profile, budget)
+    return document, briefing.assemble(document)
+
+
 def build(name: str) -> dict[str, bytes | None]:
-    document, result = after.build("solution")
+    document, result = after.build("solution") if name == "triage-7811" else review_build(name)
     trace = {k: v for k, v in result.trace.items() if k not in ("trace_id", "timings")}
     return {"snapshot.json": _json(document), "trace.json": _json(trace), "payload.json": result.payload}
 

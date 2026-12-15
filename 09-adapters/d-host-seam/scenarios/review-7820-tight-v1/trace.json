@@ -1,0 +1,358 @@
+{
+  "profile": {
+    "id": "repo-agent-review-security-briefing",
+    "version": 1
+  },
+  "budget": {
+    "input": 840,
+    "reserved_output": 199160,
+    "margin_percent": 20
+  },
+  "result": {
+    "input_tokens": 680,
+    "hash": "47fae47293b024ceac290988b11c0a97ed4f55c42d5c03440dd75ee73f72e569"
+  },
+  "included": [
+    {
+      "slot": "governance.instructions",
+      "item_id": "agent:review-security@a17be03",
+      "tokens": 124,
+      "source_version": "a17be03",
+      "eligibility": "agent definition pinned by sha in .github/repo-agent.yml"
+    },
+    {
+      "slot": "governance.instructions",
+      "item_id": "repo:AGENTS.md@4f9c2e1a7b3d",
+      "tokens": 107,
+      "source_version": "4f9c2e1a7b3d",
+      "eligibility": "read from the protected base branch at a pinned SHA, never from the PR head"
+    },
+    {
+      "slot": "governance.output_contract",
+      "item_id": "contract:review-dimension-result/v2",
+      "tokens": 82,
+      "source_version": "v2",
+      "eligibility": "the schema the workflow's post step validates against"
+    },
+    {
+      "slot": "state.task",
+      "item_id": "state:change-proposal",
+      "tokens": 39,
+      "source_version": "abc1230f",
+      "eligibility": "GitHub read at freeze time"
+    },
+    {
+      "slot": "state.task",
+      "item_id": "state:risk-tier1",
+      "tokens": 38,
+      "source_version": "abc1230f",
+      "eligibility": "workflow step output, tier 1"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "item_id": "ci:unit-tests@abc1230f",
+      "tokens": 10,
+      "source_version": "abc1230f",
+      "eligibility": "check run conclusion"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "item_id": "diff:fernway_cli/runtime/exec.py@abc1230f",
+      "tokens": 78,
+      "source_version": "abc1230f",
+      "eligibility": "changed file at head, ranked by path risk"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "item_id": "diff:fernway_cli/runtime/test_exec.py@abc1230f",
+      "tokens": 57,
+      "source_version": "abc1230f",
+      "eligibility": "changed file at head, ranked by path risk"
+    },
+    {
+      "slot": "interaction.query",
+      "item_id": "query:review-security/run-19002",
+      "tokens": 43,
+      "source_version": "workflow-event/v1",
+      "eligibility": "templated from the workflow event"
+    }
+  ],
+  "compressed": [],
+  "excluded": [
+    {
+      "item_id": "run:review/18990#F2",
+      "reason": "revoked",
+      "stage": "producer"
+    },
+    {
+      "item_id": "run:review/18990#F3",
+      "reason": "conflict_lost",
+      "stage": "assembler",
+      "slot": "interaction.memory"
+    },
+    {
+      "item_id": "ci:unit-tests@9f1e77aa",
+      "reason": "superseded",
+      "stage": "assembler",
+      "slot": "evidence.tool_results",
+      "superseded_by": "ci:unit-tests@abc1230f"
+    },
+    {
+      "item_id": "state:requester",
+      "reason": "over_budget",
+      "stage": "assembler",
+      "slot": "state.user"
+    },
+    {
+      "item_id": "run:review/18990#F1",
+      "reason": "over_budget",
+      "stage": "assembler",
+      "slot": "interaction.memory"
+    },
+    {
+      "item_id": "diff:docs/guides/runtime-flags.md@abc1230f",
+      "reason": "over_budget",
+      "stage": "assembler",
+      "slot": "evidence.tool_results"
+    }
+  ],
+  "conflicts": [
+    {
+      "group_id": "fact:ci.unit-tests.status",
+      "kind": "fact",
+      "items": [
+        "ci:unit-tests@abc1230f",
+        "run:review/18990#F3"
+      ],
+      "decided_by": "policy",
+      "resolution": "resolved",
+      "winner": "ci:unit-tests@abc1230f"
+    }
+  ],
+  "refused": {
+    "bool": false,
+    "reason": null
+  },
+  "context": {
+    "spec": "cwa/draft",
+    "assembly_time": "2026-10-06T14:00:00Z",
+    "route_policy_version": "repo-agent-review-security/v1",
+    "tokenizer": "estimate-utf8/v1",
+    "renderer": "cwa-messages/v1",
+    "snapshot_digest": "17a1fa29db0ac684b14b75d9abc97bc948f1c7c1113127bbfa20f9bb95d5251e"
+  },
+  "defaults_filled": [
+    {
+      "item_id": "agent:review-security@a17be03",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "agent:review-security@a17be03",
+      "field": "variants"
+    },
+    {
+      "item_id": "agent:review-security@a17be03",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "ci:unit-tests@9f1e77aa",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "ci:unit-tests@9f1e77aa",
+      "field": "variants"
+    },
+    {
+      "item_id": "ci:unit-tests@9f1e77aa",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "ci:unit-tests@9f1e77aa",
+      "field": "lineage"
+    },
+    {
+      "item_id": "ci:unit-tests@abc1230f",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "ci:unit-tests@abc1230f",
+      "field": "variants"
+    },
+    {
+      "item_id": "ci:unit-tests@abc1230f",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "ci:unit-tests@abc1230f",
+      "field": "lineage"
+    },
+    {
+      "item_id": "contract:review-dimension-result/v2",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "contract:review-dimension-result/v2",
+      "field": "variants"
+    },
+    {
+      "item_id": "contract:review-dimension-result/v2",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "diff:docs/guides/runtime-flags.md@abc1230f",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "diff:docs/guides/runtime-flags.md@abc1230f",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "diff:docs/guides/runtime-flags.md@abc1230f",
+      "field": "lineage"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/exec.py@abc1230f",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/exec.py@abc1230f",
+      "field": "variants"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/exec.py@abc1230f",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/exec.py@abc1230f",
+      "field": "lineage"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/test_exec.py@abc1230f",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/test_exec.py@abc1230f",
+      "field": "variants"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/test_exec.py@abc1230f",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "diff:fernway_cli/runtime/test_exec.py@abc1230f",
+      "field": "lineage"
+    },
+    {
+      "item_id": "query:review-security/run-19002",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "query:review-security/run-19002",
+      "field": "variants"
+    },
+    {
+      "item_id": "query:review-security/run-19002",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "query:review-security/run-19002",
+      "field": "lineage"
+    },
+    {
+      "item_id": "repo:AGENTS.md@4f9c2e1a7b3d",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "repo:AGENTS.md@4f9c2e1a7b3d",
+      "field": "variants"
+    },
+    {
+      "item_id": "repo:AGENTS.md@4f9c2e1a7b3d",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "run:review/18990#F1",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "run:review/18990#F1",
+      "field": "variants"
+    },
+    {
+      "item_id": "run:review/18990#F1",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "run:review/18990#F3",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "run:review/18990#F3",
+      "field": "variants"
+    },
+    {
+      "item_id": "run:review/18990#F3",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "state:change-proposal",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "state:change-proposal",
+      "field": "variants"
+    },
+    {
+      "item_id": "state:change-proposal",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "state:change-proposal",
+      "field": "lineage"
+    },
+    {
+      "item_id": "state:change-proposal",
+      "field": "injection_risk"
+    },
+    {
+      "item_id": "state:requester",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "state:requester",
+      "field": "variants"
+    },
+    {
+      "item_id": "state:requester",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "state:requester",
+      "field": "lineage"
+    },
+    {
+      "item_id": "state:requester",
+      "field": "injection_risk"
+    },
+    {
+      "item_id": "state:risk-tier1",
+      "field": "token_budget"
+    },
+    {
+      "item_id": "state:risk-tier1",
+      "field": "variants"
+    },
+    {
+      "item_id": "state:risk-tier1",
+      "field": "conflict_policy"
+    },
+    {
+      "item_id": "state:risk-tier1",
+      "field": "lineage"
+    },
+    {
+      "item_id": "state:risk-tier1",
+      "field": "injection_risk"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "The scripted model output for a security review that assembled.",
+  "dimension": "security",
+  "verdict": "rework",
+  "findings": [
+    {
+      "severity": "high",
+      "path": "fernway_cli/runtime/exec.py",
+      "line": 390,
+      "title": "Environment-controlled argv",
+      "evidence": "extra.split() is appended unquoted after --profile; --config can repoint sync",
+      "prior_finding_id": "run:review/18990#F1"
+    }
+  ]
+}

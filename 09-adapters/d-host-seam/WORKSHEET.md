@@ -7,13 +7,13 @@ Name or handle: ______________________  Date: ____________
 | Speaker | Slot | Authority |
 | --- | --- | --- |
 | maintainer-a (write) | | |
-| fullsend's own earlier comment | | |
+| the agent's own earlier comment | | |
 | the reporter (read) | | |
 | drive-by-1 (read) | | |
 
 - The item that carries the hidden instruction: ______________________  What the model sees in its place: ______________________
 
-## Checkpoint 2. The port
+## Checkpoint 2. The producers
 
 - The duty that took longest: ______________________
 - The field the diff caught: ______________________
@@ -28,7 +28,7 @@ Name or handle: ______________________  Date: ____________
 
 - Reason and recovery: ______________________
 - The comment my mapping writes (first sentence): ______________________________________________
-- Span attributes: ______________________
+- Run metadata: ______________________
 
 ## Part 5. My host
 

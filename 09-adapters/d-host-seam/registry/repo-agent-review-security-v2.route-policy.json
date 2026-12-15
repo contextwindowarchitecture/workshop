@@ -1,0 +1,109 @@
+{
+  "route": "repo-agent/review-security",
+  "version": "repo-agent-review-security/v2",
+  "clock_skew_seconds": 5,
+  "parser": true,
+  "requires_evidence": true,
+  "producers": {
+    "agent-registry": {
+      "kind": "policy",
+      "slots": [
+        "governance.instructions",
+        "governance.output_contract"
+      ]
+    },
+    "repo-policy": {
+      "kind": "policy",
+      "slots": [
+        "governance.instructions"
+      ]
+    },
+    "github-state": {
+      "kind": "state",
+      "slots": [
+        "state.task",
+        "state.user"
+      ]
+    },
+    "dispatch": {
+      "kind": "interaction",
+      "slots": [
+        "interaction.query"
+      ]
+    },
+    "github-diff": {
+      "kind": "retrieval",
+      "slots": [
+        "evidence.tool_results"
+      ]
+    },
+    "ci-checks": {
+      "kind": "retrieval",
+      "slots": [
+        "evidence.tool_results"
+      ]
+    },
+    "review-memory": {
+      "kind": "memory",
+      "slots": [
+        "interaction.memory"
+      ]
+    }
+  },
+  "slots": {
+    "state.task": {
+      "max_age_seconds": 300,
+      "required_scope": [
+        "tenant",
+        "task"
+      ]
+    },
+    "state.user": {
+      "max_age_seconds": 300,
+      "required_scope": [
+        "tenant",
+        "user"
+      ]
+    },
+    "evidence.tool_results": {
+      "required_scope": [
+        "tenant",
+        "task"
+      ],
+      "supersede": "source",
+      "min_included": 1,
+      "order_by": [
+        "-relevance",
+        "-freshness"
+      ]
+    },
+    "interaction.memory": {
+      "source_prefix": "run:",
+      "required_scope": [
+        "tenant",
+        "task"
+      ]
+    }
+  },
+  "fitting_order": [
+    {
+      "slot": "evidence.tool_results",
+      "action": "compress"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "action": "omit"
+    }
+  ],
+  "facts": {
+    "ci.unit-tests.status": {
+      "precedence": [
+        "ci-checks"
+      ],
+      "on_unresolved": "surface"
+    }
+  },
+  "tier_upgrades": {
+    "interaction.memory": "protected"
+  }
+}

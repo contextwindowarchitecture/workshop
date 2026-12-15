@@ -1,11 +1,11 @@
-"""Your port of fullsend's triage producers. The Go originals are integrations/fullsend/briefing/{governance,triage}.go at commit bc0d9ca;
-the README's Lab 1 walks the duties. briefing.py gives new_item(), batch(), freeze(), instant(). The test of success is
-exact: scenarios/triage-7811/snapshot.json must come out with the same digest, trace and payload as the Go integration.
+"""Your producers for the triage briefing. The README's Lab 1 walks the seven duties; briefing.py gives new_item(),
+batch(), freeze(), instant(); solution/producers.py is the facilitator's. The test of success is exact: your snapshot
+must come out with the digest, trace and payload of the committed record, scenarios/triage-7811/.
 
     governance(r) -> [agent-registry batch, repo-policy batch]          policy: instructions, output contract, example; AGENTS.md at the base SHA
-    query(r, task, id, at, body) -> dispatch batch                       interaction: the one query, templated by dispatch, never copied from issue text
-    triage_state(r, task) -> forge-state batch                          state: the work item, the requester, and any cached read (the assembler ages it)
-    thread(r, task) -> [forge-thread batch, forge-observer batch]        permission decides: bot -> history/untrusted; >= threshold -> history/user; else evidence.tool_results/observation
+    query(r, task, id, at, body) -> dispatch batch                       interaction: the one query, templated from the workflow event, never copied from issue text
+    triage_state(r, task) -> github-state batch                         state: the work item, the requester, and any cached read (the assembler ages it)
+    thread(r, task) -> [github-thread batch, github-observer batch]      permission decides: bot -> history/untrusted; >= threshold -> history/user; else evidence.tool_results/observation
     duplicates(r) -> duplicate-index batch                              retrieval: one scored item per candidate
     triage_memory(r, task) -> run-memory batch                          memory: expired entries reported, not emitted
     triage(r, route, profile, input) -> snapshot                        the scope, the batches in producer-id order, freeze()

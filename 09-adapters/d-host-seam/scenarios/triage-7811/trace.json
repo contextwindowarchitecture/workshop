@@ -1,6 +1,6 @@
 {
   "profile": {
-    "id": "fullsend-triage-briefing",
+    "id": "repo-agent-triage-briefing",
     "version": 1
   },
   "budget": {
@@ -9,21 +9,21 @@
     "margin_percent": 20
   },
   "result": {
-    "input_tokens": 1162,
-    "hash": "1c85ff4893f306e52c9a109dd06cba96cef111e9b8c5d7d77db96ab492d65506"
+    "input_tokens": 1182,
+    "hash": "c29bf1a851d78fa04e5ce0bb7ce7866927d3018163b213d23aaa0fbda666e608"
   },
   "included": [
     {
       "slot": "governance.instructions",
       "item_id": "agent:triage@a17be03",
-      "tokens": 162,
+      "tokens": 163,
       "source_version": "a17be03",
-      "eligibility": "agent definition pinned by sha in .fullsend/config.yaml"
+      "eligibility": "agent definition pinned by sha in .github/repo-agent.yml"
     },
     {
       "slot": "governance.instructions",
       "item_id": "repo:AGENTS.md@4f9c2e1a7b3d",
-      "tokens": 106,
+      "tokens": 107,
       "source_version": "4f9c2e1a7b3d",
       "eligibility": "read from the protected base branch at a pinned SHA, never from the PR head"
     },
@@ -32,47 +32,47 @@
       "item_id": "contract:triage-result/v3",
       "tokens": 118,
       "source_version": "v3",
-      "eligibility": "harness validation_loop.schema (ADR 0022)"
+      "eligibility": "the schema the workflow's post step validates against"
     },
     {
       "slot": "state.task",
       "item_id": "state:work-item",
-      "tokens": 51,
+      "tokens": 53,
       "source_version": "2026-10-05T16:40:00Z",
-      "eligibility": "forge read at freeze time"
+      "eligibility": "GitHub read at freeze time"
     },
     {
       "slot": "state.user",
       "item_id": "state:requester",
-      "tokens": 38,
+      "tokens": 37,
       "source_version": "2026-10-06T13:58:30Z",
-      "eligibility": "dispatch authorization result"
+      "eligibility": "collaborator permission at freeze time"
     },
     {
       "slot": "interaction.memory",
       "item_id": "run:triage/18800#summary",
-      "tokens": 29,
+      "tokens": 31,
       "source_version": "18800",
       "eligibility": "this agent's own earlier run on this work item"
     },
     {
       "slot": "evidence.knowledge",
       "item_id": "dup:issue/7012",
-      "tokens": 49,
+      "tokens": 50,
       "source_version": "2026-08-30T08:00:00Z",
       "eligibility": "similarity score from the duplicate index"
     },
     {
       "slot": "evidence.knowledge",
       "item_id": "dup:issue/7700",
-      "tokens": 38,
+      "tokens": 39,
       "source_version": "2026-10-01T15:20:00Z",
       "eligibility": "similarity score from the duplicate index"
     },
     {
       "slot": "interaction.history",
       "item_id": "turn:comment/90011@maintainer-a",
-      "tokens": 26,
+      "tokens": 31,
       "source_version": "90011",
       "eligibility": "author permission 'write' >= triage"
     },
@@ -81,12 +81,12 @@
       "item_id": "turn:comment/90020",
       "tokens": 37,
       "source_version": "90020",
-      "eligibility": "fullsend's own earlier comment"
+      "eligibility": "the agent's own earlier comment"
     },
     {
       "slot": "evidence.tool_results",
       "item_id": "obs:issue/7811/0-body@newcontrib",
-      "tokens": 86,
+      "tokens": 96,
       "source_version": "body",
       "eligibility": "author permission 'read' below triage: data only"
     },
@@ -107,7 +107,7 @@
     {
       "slot": "evidence.tool_results",
       "item_id": "obs:issue/7811/c90040@newcontrib",
-      "tokens": 45,
+      "tokens": 44,
       "source_version": "90040",
       "eligibility": "author permission 'read' below triage: data only"
     },
@@ -122,8 +122,8 @@
       "slot": "interaction.query",
       "item_id": "query:triage/run-18950",
       "tokens": 47,
-      "source_version": "normevent/v1",
-      "eligibility": "templated from the normalized event"
+      "source_version": "workflow-event/v1",
+      "eligibility": "templated from the workflow event"
     }
   ],
   "compressed": [],
@@ -174,10 +174,10 @@
   "context": {
     "spec": "cwa/draft",
     "assembly_time": "2026-10-06T14:00:00Z",
-    "route_policy_version": "fullsend-triage/v1",
+    "route_policy_version": "repo-agent-triage/v1",
     "tokenizer": "estimate-utf8/v1",
     "renderer": "cwa-messages/v1",
-    "snapshot_digest": "84393a480505718838c840f459302bf63ec0e98ddf50d075aa9ec934b284c56d"
+    "snapshot_digest": "ec391a023fd6d88acb2eb90ad4d4e8399166a24151fdcfc7d25bda9fd7564790"
   },
   "defaults_filled": [
     {

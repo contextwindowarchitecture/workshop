@@ -1,0 +1,45 @@
+{
+  "spec": "cwa/draft",
+  "id": "repo-agent-review-security-briefing",
+  "version": 1,
+  "route": "repo-agent/review-security",
+  "model_family": null,
+  "route_policy_version": "repo-agent-review-security/v1",
+  "placement": [
+    {
+      "slot": "governance.instructions",
+      "wrap": "system"
+    },
+    {
+      "slot": "governance.output_contract",
+      "wrap": "system"
+    },
+    {
+      "slot": "state.task",
+      "wrap": "xml:change_proposal"
+    },
+    {
+      "slot": "state.user",
+      "wrap": "xml:requester"
+    },
+    {
+      "slot": "interaction.memory",
+      "wrap": "xml:prior_finding"
+    },
+    {
+      "slot": "evidence.tool_results",
+      "wrap": "xml:observation"
+    },
+    {
+      "slot": "interaction.query",
+      "wrap": "xml:task_request"
+    }
+  ],
+  "evaluation": {
+    "status": "unevaluated",
+    "suite": null,
+    "date": null,
+    "result": null,
+    "artifact": null
+  }
+}

@@ -1,4 +1,4 @@
-"""Whose producers run: yours in labs/ or the finished port in solution/. CWA_W9D_IMPL=labs selects yours."""
+"""Whose modules run: yours in labs/ or the finished ones in solution/. CWA_W9D_IMPL=labs selects yours."""
 
 from __future__ import annotations
 

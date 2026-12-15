@@ -1,0 +1,14 @@
+{
+  "_comment": "The scripted model output for the triage run: what the graph's model node returns, so the module runs without a model.",
+  "decision": "needs-info",
+  "duplicate_of": null,
+  "blocked_by": [],
+  "missing_information": [
+    "the `fernway sync --debug` log for the failing run"
+  ],
+  "reproduction": {
+    "status": "not-attempted",
+    "notes": "Repro PR newcontrib/fernway-cli#3 noted; not yet run."
+  },
+  "comment": "Thanks. The repro PR helps; to confirm I still need the `fernway sync --debug` log. Keeping needs-info until it is attached."
+}

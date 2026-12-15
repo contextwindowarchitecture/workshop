@@ -1,12 +1,14 @@
 [project]
 name = "cwa-workshop-09d-host-seam"
 version = "0.1.0"
-description = "W9 module D. Host and framework seams: fullsend's briefing, rebuilt in Python"
+description = "W9 module D. Host and framework seams: a GitHub repository agent's briefing, assembled before a LangGraph graph's model node runs"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
     "contextwindowarchitecture-assembler",
+    "langgraph>=1",
+    "langchain-core>=1",
 ]
 
 [tool.uv]

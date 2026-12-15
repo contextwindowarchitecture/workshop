@@ -15,6 +15,7 @@ def which():
     return impl.name()
 
 
-def expected(name: str) -> tuple[dict, dict]:
-    d = HERE / "expected" / name
+def committed(name: str) -> tuple[dict, dict]:
+    """A committed record: its snapshot and trace (scenarios/<name>/)."""
+    d = HERE / "scenarios" / name
     return json.loads((d / "snapshot.json").read_text(encoding="utf-8")), json.loads((d / "trace.json").read_text(encoding="utf-8"))

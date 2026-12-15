@@ -1,10 +1,10 @@
 {
   "spec": "cwa/draft",
-  "id": "fullsend-triage-briefing",
-  "version": 1,
-  "route": "fullsend/triage",
-  "model_family": "anthropic/claude-sonnet-5-5",
-  "route_policy_version": "fullsend-triage/v1",
+  "id": "repo-agent-review-security-briefing",
+  "version": 2,
+  "route": "repo-agent/review-security",
+  "model_family": null,
+  "route_policy_version": "repo-agent-review-security/v2",
   "placement": [
     {
       "slot": "governance.instructions",
@@ -16,7 +16,7 @@
     },
     {
       "slot": "state.task",
-      "wrap": "xml:work_item"
+      "wrap": "xml:change_proposal"
     },
     {
       "slot": "state.user",
@@ -24,23 +24,11 @@
     },
     {
       "slot": "interaction.memory",
-      "wrap": "xml:prior_run"
-    },
-    {
-      "slot": "evidence.knowledge",
-      "wrap": "xml:duplicate_candidate"
-    },
-    {
-      "slot": "interaction.history",
-      "wrap": "xml:thread"
+      "wrap": "xml:prior_finding"
     },
     {
       "slot": "evidence.tool_results",
-      "wrap": "xml:external_content"
-    },
-    {
-      "slot": "governance.examples",
-      "wrap": "xml:example"
+      "wrap": "xml:observation"
     },
     {
       "slot": "interaction.query",
